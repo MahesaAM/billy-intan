@@ -618,6 +618,71 @@ document.addEventListener('DOMContentLoaded', () => {
   background-color: #f8d7da;
   color: #721c24;
 }
+/* Sembunyikan kontrol bawaan lama agar tidak bertumpuk */
+.zipill-panel,
+.apeiron-autoscroll-wrap,
+#wds_audio_play,
+#wds_audio_pause,
+.tlwc-launcher {
+  display: none !important;
+}
+/* Floating Controls Pojok Kanan Bawah (Auto Scroll & Musik) */
+#floating-controls {
+  position: fixed;
+  right: 16px;
+  bottom: 20px;
+  z-index: 9500;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
+}
+#floating-controls.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.floating-ctrl-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  background: linear-gradient(140deg, #8c6d53 0%, #5b4636 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  font-size: 16px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.floating-ctrl-btn:hover {
+  transform: scale(1.06);
+  background: linear-gradient(140deg, #9b7a5e 0%, #645345 100%);
+}
+.floating-ctrl-btn:active {
+  transform: scale(0.95);
+}
+.floating-ctrl-btn.is-active {
+  box-shadow: 0 0 0 3px rgba(230, 217, 201, 0.55), 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+.floating-ctrl-btn.is-muted {
+  opacity: 0.72;
+  background: linear-gradient(140deg, #6e635a 0%, #463c35 100%);
+}
+@keyframes floatingPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(230, 217, 201, 0.65), 0 4px 14px rgba(0, 0, 0, 0.3); }
+  50% { box-shadow: 0 0 0 6px rgba(230, 217, 201, 0), 0 4px 14px rgba(0, 0, 0, 0.3); }
+}
+.floating-ctrl-btn.is-scrolling {
+  animation: floatingPulse 2s infinite;
+}
 </style></head>
 <body class="wp-singular post-template-default single single-post postid-762 single-format-standard wp-embed-responsive wp-theme-generatepress right-sidebar nav-float-right separate-containers header-aligned-left dropdown-hover featured-image-active elementor-default elementor-template-canvas elementor-kit-7 elementor-page-422 stop-scrolling e--ua-blink e--ua-chrome e--ua-webkit" data-elementor-device-mode="desktop">
 			<div data-elementor-type="single-post" data-elementor-id="422" class="elementor elementor-422 elementor-location-single post-762 post type-post status-publish format-standard has-post-thumbnail hentry category-3d-motion 3d-motion-3d-adat-jawa-01" data-elementor-post-type="elementor_library">
@@ -1984,9 +2049,6 @@ var jetElements = {"ajaxUrl":"https://by.zehaninv.id/wp-admin/admin-ajax.php","i
 </script>
 <script id="jet-elements-js" src="https://by.zehaninv.id/wp-content/plugins/jet-elements/assets/js/jet-elements.min.js?ver=2.9.3"></script>
 <script id="jet-timeline-js" src="https://by.zehaninv.id/wp-content/plugins/jet-elements/assets/js/addons/jet-timeline.min.js?ver=2.9.3"></script>
-<script id="wds-audio-js" src="https://by.zehaninv.id/wp-content/plugins/weddingsaas-pro/assets/js/wds-elementor-audio.js?ver=2.10.7.1"></script>
-<script id="zehan-invitation-pill-js" src="https://by.zehaninv.id/wp-content/plugins/zehan-invitation-pill/assets/pill.js?ver=1.0.16"></script>
-<script id="apeiron-kit-autoscroll-js-js" src="https://by.zehaninv.id/wp-content/plugins/ApeironKit/assets/js/widgets/autoscroll.min.js?ver=1.0.0"></script>
 <script id="jquery-bind-first-js" defer="" src="https://by.zehaninv.id/wp-content/plugins/pixelyoursite/dist/scripts/jquery.bind-first-0.2.3.min.js?ver=0.2.3"></script>
 <script id="js-cookie-pys-js" defer="" data-cookieconsent="ignore" src="https://by.zehaninv.id/wp-content/plugins/pixelyoursite/dist/scripts/js.cookie-2.1.3.min.js?ver=2.1.3"></script>
 <script id="js-sha256-js" defer="" src="https://by.zehaninv.id/wp-content/plugins/pixelyoursite/dist/scripts/sha256.js?ver=0.11.0"></script>
@@ -2453,21 +2515,221 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 					</main>
 				</div>
 			</div>
-		</div><iframe aria-hidden="true" tabindex="-1" src="about:blank" style="display: none !important; width: 0px !important; height: 0px !important; border: 0px !important; position: absolute !important; pointer-events: none !important;"></iframe><div class="zipill-panel zipill-camera-animated zipill-luxury zipill-live" data-zipill-panel="" data-side="right" role="group" aria-label="Kontrol undangan" hidden="" style="--zipill-fg: #000000; --zipill-active-bg: #FFFFFF24; --zipill-active-fg: #000000; --zipill-width: 46px; --zipill-button-height: 46px; --zipill-icon-size: 20px; --zipill-radius: 25px; --zipill-padding: 6px; --zipill-opacity: 0.96; --zipill-top: 50%; --zipill-gap: 0px; --zipill-z: 9000; --zipill-bg: rgb(192, 173, 136);">
-                <button class="zipill-button" type="button" data-action="camera" aria-label="Buka photobooth" data-tooltip="Photobooth">
-                    <svg class="zipill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"></path><circle cx="12" cy="13" r="3.5"></circle><path d="M18 10h.01"></path></svg>                                            <span class="zipill-camera-tab" aria-hidden="true">
-                            <span class="zipill-camera-tab-text">Photobooth</span>
-                            <span class="zipill-camera-tab-arrow"></span>
-                        </span>
-                                    </button>
-                <button class="zipill-button" type="button" data-action="scroll" aria-label="Hentikan gulir" aria-pressed="true" data-tooltip="Hentikan gulir" data-state="running">
-                    <svg class="zipill-progress" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle class="zipill-progress-track" cx="20" cy="20" r="17"></circle><circle class="zipill-progress-value" cx="20" cy="20" r="17" pathLength="100"></circle></svg>
-                    <span data-icon-idle="" hidden=""><svg class="zipill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v15m-5-5 5 5 5-5M8 4h8"></path></svg></span><span data-icon-active=""><svg class="zipill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5v14M15 5v14"></path></svg></span>
-                </button>
-                <button class="zipill-button" type="button" data-action="music" aria-label="Putar musik" aria-pressed="false" data-tooltip="Putar musik">
-                    <svg class="zipill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 17V6l10-2v11M10 9l10-2"></path><ellipse cx="7" cy="17" rx="3" ry="2.5"></ellipse><ellipse cx="17" cy="15" rx="3" ry="2.5"></ellipse></svg><span class="zipill-status-dot" aria-hidden="true"></span>
-                </button>
-            <div class="zipill-tooltip" id="zipill-tooltip-1" role="tooltip" aria-hidden="true" data-visible="false"><span class="zipill-tooltip-title"></span><span class="zipill-tooltip-detail"></span></div></div><div class="zipill-message" data-zipill-message="" role="status" aria-live="polite" hidden=""></div><script src="https://by.zehaninv.id/wp-content/plugins/elementor/assets/lib/dialog/dialog.min.js?ver=4.9.3"></script><script src="https://by.zehaninv.id/wp-content/plugins/elementor/assets/lib/share-link/share-link.min.js?ver=4.4.2"></script><link rel="stylesheet" href="https://by.zehaninv.id/wp-content/plugins/elementor/assets/css/conditionals/lightbox.min.css?ver=4.4.2"><svg style="display: none;" class="e-font-icon-svg-symbols"></svg><script id="supabase-guest-wishes-script">
+		</div><iframe aria-hidden="true" tabindex="-1" src="about:blank" style="display: none !important; width: 0px !important; height: 0px !important; border: 0px !important; position: absolute !important; pointer-events: none !important;"></iframe><script src="https://by.zehaninv.id/wp-content/plugins/elementor/assets/lib/dialog/dialog.min.js?ver=4.9.3"></script><script src="https://by.zehaninv.id/wp-content/plugins/elementor/assets/lib/share-link/share-link.min.js?ver=4.4.2"></script><link rel="stylesheet" href="https://by.zehaninv.id/wp-content/plugins/elementor/assets/css/conditionals/lightbox.min.css?ver=4.4.2"><svg style="display: none;" class="e-font-icon-svg-symbols"></svg>
+<!-- Floating Controls Pojok Kanan Bawah -->
+<div id="floating-controls" role="group" aria-label="Kontrol Undangan">
+    <button type="button" id="btnAutoScroll" class="floating-ctrl-btn" title="Nyalakan Auto Scroll" aria-label="Nyalakan Auto Scroll" aria-pressed="false">
+        <i class="fas fa-arrow-down" aria-hidden="true"></i>
+    </button>
+    <button type="button" id="btnMusicToggle" class="floating-ctrl-btn is-muted" title="Nyalakan Musik" aria-label="Nyalakan Musik" aria-pressed="false">
+        <i class="fas fa-volume-mute" aria-hidden="true"></i>
+    </button>
+</div>
+<script id="floating-controls-script">
+(function () {
+    'use strict';
+
+    const controlsEl = document.getElementById('floating-controls');
+    const btnAutoScroll = document.getElementById('btnAutoScroll');
+    const btnMusic = document.getElementById('btnMusicToggle');
+    const audioEl = document.getElementById('song');
+    const openBtn = document.getElementById('tombolbuka');
+
+    // --- AUTO SCROLL STATE ---
+    let isScrolling = false;
+    let rafId = null;
+    let lastTimestamp = null;
+    let scrollRemainder = 0;
+    let autoStartTimer = null;
+    let userTouchedAutoScroll = false;
+    const SCROLL_SPEED_PX_PER_SEC = 45;
+
+    function updateScrollBtnUI() {
+        if (!btnAutoScroll) return;
+        const icon = btnAutoScroll.querySelector('i');
+        if (isScrolling) {
+            btnAutoScroll.classList.add('is-active', 'is-scrolling');
+            btnAutoScroll.setAttribute('aria-pressed', 'true');
+            btnAutoScroll.setAttribute('title', 'Matikan Auto Scroll');
+            btnAutoScroll.setAttribute('aria-label', 'Matikan Auto Scroll');
+            if (icon) icon.className = 'fas fa-pause';
+        } else {
+            btnAutoScroll.classList.remove('is-active', 'is-scrolling');
+            btnAutoScroll.setAttribute('aria-pressed', 'false');
+            btnAutoScroll.setAttribute('title', 'Nyalakan Auto Scroll');
+            btnAutoScroll.setAttribute('aria-label', 'Nyalakan Auto Scroll');
+            if (icon) icon.className = 'fas fa-arrow-down';
+        }
+    }
+
+    function stopAutoScroll() {
+        isScrolling = false;
+        if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+        }
+        lastTimestamp = null;
+        scrollRemainder = 0;
+        updateScrollBtnUI();
+    }
+
+    function scrollStep(timestamp) {
+        if (!isScrolling) return;
+        if (lastTimestamp === null) {
+            lastTimestamp = timestamp;
+            rafId = requestAnimationFrame(scrollStep);
+            return;
+        }
+
+        const deltaSec = Math.min((timestamp - lastTimestamp) / 1000, 0.1);
+        lastTimestamp = timestamp;
+        scrollRemainder += SCROLL_SPEED_PX_PER_SEC * deltaSec;
+
+        const stepPx = Math.floor(scrollRemainder);
+        if (stepPx >= 1) {
+            scrollRemainder -= stepPx;
+            const maxScroll = Math.max(
+                document.documentElement.scrollHeight,
+                document.body.scrollHeight
+            ) - window.innerHeight;
+
+            if (window.scrollY >= maxScroll - 2) {
+                stopAutoScroll();
+                return;
+            }
+            window.scrollBy(0, stepPx);
+        }
+
+        rafId = requestAnimationFrame(scrollStep);
+    }
+
+    function startAutoScroll() {
+        if (isScrolling) return;
+        if (document.body.classList.contains('stop-scrolling')) return;
+
+        const maxScroll = Math.max(
+            document.documentElement.scrollHeight,
+            document.body.scrollHeight
+        ) - window.innerHeight;
+        if (window.scrollY >= maxScroll - 2) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        isScrolling = true;
+        lastTimestamp = null;
+        scrollRemainder = 0;
+        updateScrollBtnUI();
+        rafId = requestAnimationFrame(scrollStep);
+    }
+
+    if (btnAutoScroll) {
+        btnAutoScroll.addEventListener('click', function () {
+            userTouchedAutoScroll = true;
+            if (autoStartTimer) {
+                clearTimeout(autoStartTimer);
+                autoStartTimer = null;
+            }
+            if (isScrolling) {
+                stopAutoScroll();
+            } else {
+                startAutoScroll();
+            }
+        });
+    }
+
+    // Jeda otomatis saat pengguna scroll manual agar tidak melawan geseran tangan/mouse
+    function pauseOnManualScroll(e) {
+        if (!isScrolling) return;
+        if (controlsEl && controlsEl.contains(e.target)) return;
+        stopAutoScroll();
+    }
+    window.addEventListener('wheel', pauseOnManualScroll, { passive: true });
+    window.addEventListener('touchstart', pauseOnManualScroll, { passive: true });
+
+    // --- MUSIC PLAY / MUTE STATE ---
+    function updateMusicBtnUI() {
+        if (!btnMusic || !audioEl) return;
+        const isPlaying = !audioEl.paused && !audioEl.muted;
+        const icon = btnMusic.querySelector('i');
+        if (isPlaying) {
+            btnMusic.classList.add('is-active');
+            btnMusic.classList.remove('is-muted');
+            btnMusic.setAttribute('aria-pressed', 'true');
+            btnMusic.setAttribute('title', 'Matikan / Mute Musik');
+            btnMusic.setAttribute('aria-label', 'Matikan / Mute Musik');
+            if (icon) icon.className = 'fas fa-volume-up';
+        } else {
+            btnMusic.classList.remove('is-active');
+            btnMusic.classList.add('is-muted');
+            btnMusic.setAttribute('aria-pressed', 'false');
+            btnMusic.setAttribute('title', 'Nyalakan Musik');
+            btnMusic.setAttribute('aria-label', 'Nyalakan Musik');
+            if (icon) icon.className = 'fas fa-volume-mute';
+        }
+    }
+
+    if (audioEl) {
+        audioEl.addEventListener('play', updateMusicBtnUI);
+        audioEl.addEventListener('pause', updateMusicBtnUI);
+        audioEl.addEventListener('volumechange', updateMusicBtnUI);
+    }
+
+    if (btnMusic) {
+        btnMusic.addEventListener('click', function () {
+            if (!audioEl) return;
+            const isPlaying = !audioEl.paused && !audioEl.muted;
+            if (isPlaying) {
+                audioEl.pause();
+                audioEl.muted = true;
+                if (typeof ytMusicPlaying !== 'undefined') {
+                    try { ytMusicPlaying = false; } catch (e) {}
+                }
+            } else {
+                audioEl.muted = false;
+                const playPromise = audioEl.play();
+                if (playPromise && typeof playPromise.catch === 'function') {
+                    playPromise.catch(function (err) {
+                        console.warn('Gagal memutar musik:', err);
+                    });
+                }
+                if (typeof ytMusicPlaying !== 'undefined') {
+                    try { ytMusicPlaying = true; } catch (e) {}
+                }
+            }
+            updateMusicBtnUI();
+        });
+    }
+
+    function showFloatingControls() {
+        if (controlsEl) controlsEl.classList.add('is-visible');
+        updateMusicBtnUI();
+        updateScrollBtnUI();
+    }
+
+    if (openBtn) {
+        openBtn.addEventListener('click', function () {
+            setTimeout(showFloatingControls, 400);
+            // Mulai auto scroll otomatis setelah video pembuka (~12 detik) jika belum diubah manual
+            if (autoStartTimer) clearTimeout(autoStartTimer);
+            autoStartTimer = setTimeout(function () {
+                if (!userTouchedAutoScroll && !isScrolling) {
+                    startAutoScroll();
+                }
+            }, 12000);
+        });
+    }
+
+    // Jika cover tidak ada atau sudah terbuka, tampilkan tombol langsung
+    document.addEventListener('DOMContentLoaded', function () {
+        const coverEl = document.getElementById('cover');
+        if (!coverEl || window.getComputedStyle(coverEl).display === 'none') {
+            showFloatingControls();
+        }
+        updateMusicBtnUI();
+        updateScrollBtnUI();
+    });
+})();
+</script><script id="supabase-guest-wishes-script">
 (function () {
     'use strict';
     if (!window.supabase) {
