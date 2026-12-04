@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guest Book Admin - Billy &amp; Intan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Supabase JS Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        :root {
+            --primary: #5b4636;
+            --tan: #f3ebe2;
+            --dark-tan: #e2d3c3;
+            --accent: #8c6d53;
+            --font-main: 'Montserrat', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--tan);
+            color: var(--primary);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .admin-container {
+            max-width: 920px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-bottom: 2px solid var(--dark-tan);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: var(--primary);
+            margin: 0;
+            font-size: 1.6rem;
+        }
+
+        .subtitle {
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .guest-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            background: var(--dark-tan);
+            padding: 20px;
+            border-radius: 10px;
+            flex-wrap: wrap;
+        }
+
+        .guest-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            font-family: var(--font-main);
+            font-size: 0.95rem;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.2s;
+            background: #fff;
+        }
+
+        .guest-input:focus {
+            border-color: var(--primary);
+        }
+
+        .guest-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: var(--font-main);
+            transition: opacity 0.2s, transform 0.1s;
+        }
+
+        .guest-btn:hover {
+            opacity: 0.9;
+        }
+
+        .guest-btn:active {
+            transform: scale(0.97);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .status-hadir {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-tidak {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .action-btn {
+            background: transparent;
+            border: none;
+            color: #dc3545;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: color 0.2s;
+        }
+
+        .action-btn:hover {
+            color: #a71d2a;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 30px;
+            color: #666;
+            font-style: italic;
+        }
+
+        #loader, #wishesLoader {
+            text-align: center;
+            padding: 20px;
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        .link-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f1f1;
+            padding: 8px;
+            border-radius: 6px;
+            margin-top: 6px;
+        }
+
+        .link-input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-size: 0.82rem;
+            color: #555;
+            outline: none;
+            min-width: 120px;
+        }
+
+        .copy-link-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 6px 10px;
+            font-size: 0.78rem;
+            cursor: pointer;
+            white-space: nowrap;
+            font-family: var(--font-main);
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .admin-container { padding: 15px; }
+            .guest-form { flex-direction: column; padding: 15px; gap: 12px; }
+            .guest-input, .guest-btn { width: 100%; }
+            th, td { padding: 10px; font-size: 0.88rem; }
+            .link-container { flex-direction: column; align-items: stretch; }
+            .copy-link-btn { width: 100%; padding: 8px; }
+            h1 { font-size: 1.35rem; }
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 900px;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--dark-tan);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            color: var(--primary);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #888;
+        }
+        .close-btn:hover { color: var(--primary); }
+    </style>
+</head>
+<body>
+
+    <div class="admin-container">
+        <div class="top-bar">
+            <div>
+                <h1>Manajemen Buku Tamu</h1>
+                <div class="subtitle">The Wedding of Billy &amp; Intan &bull; 8 &amp; 18 Januari 2027</div>
+            </div>
+            <button class="guest-btn" onclick="openWishesModal()" style="background-color: var(--accent);">
+                <i class="fas fa-comments"></i> Manajemen Ucapan
+            </button>
+        </div>
+
+        <form class="guest-form" id="guestForm">
+            <input type="text" id="guestName" class="guest-input" placeholder="Nama Tamu (contoh: Budi Setiawan)" required>
+            <select id="guestSession" class="guest-input" required>
+                <option value="" disabled selected>Pilih Acara / Sesi</option>
+                <option value="Akad Nikah &amp; Resepsi (Jumat, 8 Jan 2027 • 10.00-15.00 WIB)">Akad Nikah &amp; Resepsi (8 Jan 2027 • 10.00-15.00 WIB)</option>
+                <option value="Unduh Mantu (Senin, 18 Jan 2027 • 11.00-14.00 WIB)">Unduh Mantu (18 Jan 2027 • 11.00-14.00 WIB)</option>
+                <option value="Akad Nikah, Resepsi &amp; Unduh Mantu">Akad Nikah, Resepsi &amp; Unduh Mantu</option>
+            </select>
+            <button type="submit" class="guest-btn" id="submitBtn">
+                <i class="fas fa-plus"></i> Tambah Tamu
+            </button>
+        </form>
+
+        <div id="loader">Memuat daftar tamu...</div>
+
+        <div class="table-responsive">
+            <table id="guestTable" style="display: none;">
+                <thead>
+                    <tr>
+                        <th width="5%">No</th>
+                        <th width="42%">Nama Tamu &amp; Link Undangan</th>
+                        <th width="23%">Acara / Sesi</th>
+                        <th width="20%">Status Kehadiran</th>
+                        <th width="10%">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="guestTableBody">
+                    <!-- Rows will be added here via JS -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Modal for Wishes Management -->
+    <div id="wishesAdminModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Manajemen Ucapan (Best Wishes)</h2>
+                <button class="close-btn" onclick="closeWishesModal()">&times;</button>
+            </div>
+            <div id="wishesLoader">Memuat ucapan...</div>
+            <div class="table-responsive">
+                <table id="wishesTable" style="display: none; width: 100%;">
+                    <thead>
+                        <tr>
+                            <th width="5%">No</th>
+                            <th width="20%">Nama &amp; ID</th>
+                            <th width="15%">Kehadiran</th>
+                            <th width="50%">Pesan</th>
+                            <th width="10%">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="wishesTableBody">
+                        <!-- Wishes content goes here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- SUPABASE INITIALIZATION (Tabel Khusus Billy & Intan) ---
+        const supabaseUrl = 'https://wdvedlmnapxxfvpyfwqa.supabase.co';
+        const supabaseKey = 'sb_publishable_d9czc-ba1h674q5v4BKhAw_ke7rDMe0';
+        const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+        const GUEST_TABLE = 'guest_list_billy_intan';
+        const WISHES_TABLE = 'guest_wishes_billy_intan';
+
+        const guestForm = document.getElementById('guestForm');
+        const guestNameInput = document.getElementById('guestName');
+        const guestSessionSelect = document.getElementById('guestSession');
+        const submitBtn = document.getElementById('submitBtn');
+        const guestTable = document.getElementById('guestTable');
+        const guestTableBody = document.getElementById('guestTableBody');
+        const loader = document.getElementById('loader');
+
+        let guestsCache = {};
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function formatDate(dateString) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+            return new Date(dateString).toLocaleDateString('id-ID', options);
+        }
+
+        function generateLink(id) {
+            const href = window.location.href.split('?')[0].split('#')[0];
+            const baseUrl = href.replace(/admin\.html$/i, 'index.html');
+            return `${baseUrl}?to=${encodeURIComponent(id)}`;
+        }
+
+        function generateShortId() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+            let result = '';
+            for (let i = 0; i < 5; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return result;
+        }
+
+        function copyTextToClipboard(text) {
+            if (navigator.clipboard && window.isSecureContext) {
+                return navigator.clipboard.writeText(text);
+            }
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = text;
+            tempTextArea.style.position = 'fixed';
+            tempTextArea.style.opacity = '0';
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            tempTextArea.setSelectionRange(0, 99999);
+            document.execCommand('copy');
+            document.body.removeChild(tempTextArea);
+            return Promise.resolve();
+        }
+
+        window.copyRawLink = function(inputId, btn) {
+            const input = document.getElementById(inputId);
+            copyTextToClipboard(input.value).then(() => {
+                const originalHtml = btn.innerHTML;
+                const originalBg = btn.style.backgroundColor;
+                btn.innerHTML = '<i class="fas fa-check"></i> Disalin';
+                btn.style.backgroundColor = '#28a745';
+                setTimeout(() => {
+                    btn.innerHTML = originalHtml;
+                    btn.style.backgroundColor = originalBg;
+                }, 2000);
+            });
+        };
+
+        window.copyTemplateMessage = function(guestId, inputId, btn) {
+            const input = document.getElementById(inputId);
+            const invLink = input.value;
+            const guest = guestsCache[guestId] || { name: 'Tamu Undangan', session: '' };
+            const guestName = guest.name;
+            const guestSession = guest.session || '';
+
+            let eventDetail = '';
+            if (guestSession.includes('Unduh Mantu') && !guestSession.includes('Akad Nikah')) {
+                eventDetail = `📅 Tanggal: Senin, 18 Januari 2027
+⏰ Pukul: 11.00 - 14.00 WIB
+📍 Lokasi: Kediaman Mempelai Pria (Jalan Bukit Leyangan Serasi III Perumnas Leyangan Damai 01/09 Kecamatan Ungaran Timur, Kabupaten Semarang)`;
+            } else if (guestSession.includes('Akad Nikah') && guestSession.includes('Unduh Mantu')) {
+                eventDetail = `📅 Akad Nikah & Resepsi: Jumat, 8 Januari 2027 (10.00 - 15.00 WIB)
+📍 Rumah Mempelai Wanita (Ds. Sokokukon RT 002/RW : 002, Margorejo, Pati)
+
+📅 Unduh Mantu: Senin, 18 Januari 2027 (11.00 - 14.00 WIB)
+📍 Kediaman Mempelai Pria (Jalan Bukit Leyangan Serasi III Perumnas Leyangan Damai 01/09 Kecamatan Ungaran Timur, Kabupaten Semarang)`;
+            } else {
+                eventDetail = `📅 Tanggal: Jumat, 8 Januari 2027
+⏰ Pukul: 10.00 - 15.00 WIB
+📍 Lokasi: Rumah Mempelai Wanita (Ds. Sokokukon RT 002/RW : 002, Margorejo, Pati)`;
+            }
+
+            const messageToCopy = `Halo ${guestName}, apa kabar?
+Semoga sehat selalu ya.
+
+Kami mau berbagi kabar bahagia. Melalui pesan ini, kami bermaksud mengundang *${guestName}* untuk hadir di acara pernikahan *Billy & Intan*. Berikut detail singkat acaranya:
+
+${eventDetail}
+
+Untuk detail lengkapnya bisa dilihat di undangan digital melalui link berikut:
+${invLink}
+
+Semoga bisa hadir dan memberikan doa restu ya, terima kasih banyak 🙏😊`;
+
+            copyTextToClipboard(messageToCopy).then(() => {
+                const originalHtml = btn.innerHTML;
+                const originalBg = btn.style.backgroundColor;
+                btn.innerHTML = '<i class="fas fa-check"></i> Tersalin';
+                btn.style.backgroundColor = '#28a745';
+                setTimeout(() => {
+                    btn.innerHTML = originalHtml;
+                    btn.style.backgroundColor = originalBg;
+                }, 2000);
+            });
+        };
+
+        // Fetch Guest List
+        async function fetchGuests() {
+            try {
+                const { data, error } = await supabaseClient
+                    .from(GUEST_TABLE)
+                    .select('*')
+                    .order('created_at', { ascending: false });
+
+                if (error) throw error;
+
+                loader.style.display = 'none';
+                guestTable.style.display = 'table';
+                guestTableBody.innerHTML = '';
+                guestsCache = {};
+
+                if (!data || data.length === 0) {
+                    guestTableBody.innerHTML = `<tr><td colspan="5" class="empty-state">Belum ada tamu yang didaftarkan.</td></tr>`;
+                    return;
+                }
+
+                data.forEach((guest, index) => {
+                    guestsCache[guest.id] = guest;
+
+                    let badgeHTML = '';
+                    if (guest.attendance_status === 'Hadir') {
+                        badgeHTML = '<span class="status-badge status-hadir">Hadir</span>';
+                    } else if (guest.attendance_status === 'Tidak Hadir') {
+                        badgeHTML = '<span class="status-badge status-tidak">Tidak Hadir</span>';
+                    } else {
+                        badgeHTML = '<span class="status-badge status-pending">Belum Konfirmasi</span>';
+                    }
+
+                    const copyId = `link_${guest.id}`;
+                    const invLink = generateLink(guest.id);
+                    const safeName = escapeHtml(guest.name);
+                    const safeSession = escapeHtml(guest.session || '-');
+                    const safeId = escapeHtml(guest.id);
+
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${index + 1}</td>
+                        <td>
+                            <strong>${safeName}</strong>
+                            <div class="link-container">
+                                <input type="text" id="${copyId}" class="link-input" value="${escapeHtml(invLink)}" readonly>
+                                <button class="copy-link-btn" onclick="copyRawLink('${copyId}', this)" title="Copy Link Aja">
+                                    <i class="fas fa-link"></i> Link
+                                </button>
+                                <button class="copy-link-btn" style="background-color: var(--accent);" onclick="copyTemplateMessage('${safeId}', '${copyId}', this)" title="Copy Template Pesan">
+                                    <i class="fab fa-whatsapp"></i> Pesan
+                                </button>
+                            </div>
+                        </td>
+                        <td><strong>${safeSession}</strong></td>
+                        <td>${badgeHTML}</td>
+                        <td>
+                            <button class="action-btn" onclick="deleteGuest('${safeId}')" title="Hapus Tamu">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    `;
+                    guestTableBody.appendChild(tr);
+                });
+
+            } catch (error) {
+                console.error('Error fetching guests:', error);
+                loader.innerHTML = '<span style="color:red;">Gagal memuat data. Pastikan tabel <b>guest_list_billy_intan</b> sudah dibuat di Supabase (jalankan supabase_setup.sql).</span>';
+            }
+        }
+
+        // Add Guest
+        guestForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = guestNameInput.value.trim();
+            const session = guestSessionSelect.value;
+            if (!name || !session) return;
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
+
+            try {
+                const shortId = generateShortId();
+                const { error } = await supabaseClient
+                    .from(GUEST_TABLE)
+                    .insert([
+                        {
+                            id: shortId,
+                            name: name,
+                            session: session,
+                            attendance_status: 'Pending'
+                        }
+                    ]);
+
+                if (error) throw error;
+
+                guestNameInput.value = '';
+                guestSessionSelect.value = '';
+                await fetchGuests();
+
+            } catch (error) {
+                console.error('Error adding guest:', error);
+                alert(`Gagal menambahkan tamu. Pesan Error: ${error.message || error.details || error.hint || 'Koneksi bermasalah'}`);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-plus"></i> Tambah Tamu';
+            }
+        });
+
+        // Delete Guest
+        window.deleteGuest = async function(id) {
+            const guest = guestsCache[id];
+            const name = guest ? guest.name : id;
+            if (!confirm(`Apakah Anda yakin ingin menghapus tamu "${name}"?`)) return;
+
+            try {
+                const { error } = await supabaseClient
+                    .from(GUEST_TABLE)
+                    .delete()
+                    .eq('id', id);
+
+                if (error) throw error;
+                await fetchGuests();
+            } catch (error) {
+                console.error('Error deleting guest:', error);
+                alert('Gagal menghapus tamu.');
+            }
+        };
+
+        window.addEventListener('DOMContentLoaded', fetchGuests);
+
+        // --- WISHES MANAGEMENT (ADMIN MODAL) ---
+        const wishesModal = document.getElementById('wishesAdminModal');
+        const wishesTable = document.getElementById('wishesTable');
+        const wishesTableBody = document.getElementById('wishesTableBody');
+        const wishesLoader = document.getElementById('wishesLoader');
+
+        window.openWishesModal = async function() {
+            wishesModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            await fetchAdminWishes();
+        };
+
+        window.closeWishesModal = function() {
+            wishesModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        };
+
+        window.addEventListener('click', (e) => {
+            if (e.target === wishesModal) closeWishesModal();
+        });
+
+        async function fetchAdminWishes() {
+            try {
+                wishesLoader.style.display = 'block';
+                wishesTable.style.display = 'none';
+
+                const { data: wishesData, error: wishesError } = await supabaseClient
+                    .from(WISHES_TABLE)
+                    .select('*')
+                    .order('created_at', { ascending: false });
+
+                if (wishesError) throw wishesError;
+
+                const { data: guestsData, error: guestsError } = await supabaseClient
+                    .from(GUEST_TABLE)
+                    .select('id, name');
+
+                if (guestsError) throw guestsError;
+
+                const guestMap = {};
+                if (guestsData) {
+                    guestsData.forEach(g => {
+                        guestMap[g.id] = g.name;
+                    });
+                }
+
+                wishesLoader.style.display = 'none';
+                wishesTable.style.display = 'table';
+                wishesTableBody.innerHTML = '';
+
+                if (!wishesData || wishesData.length === 0) {
+                    wishesTableBody.innerHTML = `<tr><td colspan="5" class="empty-state">Belum ada ucapan.</td></tr>`;
+                    return;
+                }
+
+                wishesData.forEach((wish, index) => {
+                    let badgeHTML = '';
+                    if (wish.attendance === 'Hadir') {
+                        badgeHTML = '<span class="status-badge status-hadir" style="font-size:0.75rem;">Hadir</span>';
+                    } else if (wish.attendance === 'Tidak Hadir') {
+                        badgeHTML = '<span class="status-badge status-tidak" style="font-size:0.75rem;">Tidak Hadir</span>';
+                    } else {
+                        badgeHTML = '<span class="status-badge status-pending" style="font-size:0.75rem;">-</span>';
+                    }
+
+                    let guestInfo = '';
+                    if (wish.guest_id && wish.guest_id !== 'TAMU') {
+                        const realName = guestMap[wish.guest_id];
+                        if (realName) {
+                            guestInfo = `<br><small style="color:#2c7be5; font-weight:600;">${escapeHtml(realName)}</small>`;
+                        } else {
+                            guestInfo = `<br><small style="color:#666;">ID: ${escapeHtml(wish.guest_id)}</small>`;
+                        }
+                    } else {
+                        guestInfo = `<br><small style="color:#999;font-style:italic;">(Tamu Publik)</small>`;
+                    }
+
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${index + 1}</td>
+                        <td><strong>${escapeHtml(wish.name)}</strong> ${guestInfo}</td>
+                        <td>${badgeHTML}</td>
+                        <td>
+                            <div style="max-height: 80px; overflow-y: auto; font-size: 0.9rem; padding-right:5px;">
+                                ${escapeHtml(wish.message)}
+                            </div>
+                            <small style="color:#999; display:block; margin-top:5px;">${formatDate(wish.created_at)}</small>
+                        </td>
+                        <td>
+                            <button class="action-btn" onclick="deleteWish('${escapeHtml(wish.id)}')" title="Hapus Ucapan">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    `;
+                    wishesTableBody.appendChild(tr);
+                });
+            } catch (error) {
+                console.error('Error fetching wishes:', error);
+                wishesLoader.innerHTML = '<span style="color:red;">Gagal memuat daftar ucapan. Pastikan tabel <b>guest_wishes_billy_intan</b> sudah dibuat di Supabase.</span>';
+            }
+        }
+
+        window.deleteWish = async function(id) {
+            if (!confirm('Apakah Anda yakin ingin menghapus ucapan ini?')) return;
+
+            try {
+                const { error } = await supabaseClient
+                    .from(WISHES_TABLE)
+                    .delete()
+                    .eq('id', id);
+
+                if (error) throw error;
+                await fetchAdminWishes();
+            } catch (error) {
+                console.error('Error deleting wish:', error);
+                alert('Gagal menghapus: ' + (error.message || error.details || error.hint || 'Tidak diketahui. Periksa console/RLS Supabase.'));
+            }
+        };
+    </script>
+</body>
+</html>
