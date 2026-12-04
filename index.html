@@ -683,6 +683,18 @@ document.addEventListener('DOMContentLoaded', () => {
 .floating-ctrl-btn.is-scrolling {
   animation: floatingPulse 2s infinite;
 }
+/* Override warna tombol konfirmasi WPT agar sesuai tema Jawa (bukan hijau WA) */
+.wpt-btn-primary {
+  background: linear-gradient(135deg, #8c6d53 0%, #5b4636 100%) !important;
+  box-shadow: 0 4px 15px rgba(91, 70, 54, 0.32) !important;
+}
+.wpt-btn-primary:hover {
+  box-shadow: 0 6px 20px rgba(91, 70, 54, 0.42) !important;
+}
+.wpt-form-input:focus, .wpt-form-select:focus, .wpt-form-textarea:focus {
+  border-color: #8c6d53 !important;
+  box-shadow: 0 0 0 3px rgba(140, 109, 83, 0.16) !important;
+}
 </style></head>
 <body class="wp-singular post-template-default single single-post postid-762 single-format-standard wp-embed-responsive wp-theme-generatepress right-sidebar nav-float-right separate-containers header-aligned-left dropdown-hover featured-image-active elementor-default elementor-template-canvas elementor-kit-7 elementor-page-422 stop-scrolling e--ua-blink e--ua-chrome e--ua-webkit" data-elementor-device-mode="desktop">
 			<div data-elementor-type="single-post" data-elementor-id="422" class="elementor elementor-422 elementor-location-single post-762 post type-post status-publish format-standard has-post-thumbnail hentry category-3d-motion 3d-motion-3d-adat-jawa-01" data-elementor-post-type="elementor_library">
@@ -2078,7 +2090,7 @@ var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/by.zehaninv.id\/wp-admin\
 var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const r=JSON.parse(t.text),s=(window._wpemojiSettings=r,"wpEmojiSettingsSupports"),o=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,r){let a;const s=(a="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),o=(s.textBaseline="top",s.font="600 32px Arial",{});return e.forEach(e=>{o[e]=t(s,e,n,r)}),o}function a(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}r.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(s));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(o),u.toString(),c.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{i(n=e.data),a.terminate(),t(n)})}catch(e){}i(n=f(o,u,c,p))}t(n)}).then(e=>{for(const n in e)r.supports[n]=e[n],r.supports.everything=r.supports.everything&&r.supports[n],"flag"!==n&&(r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&r.supports[n]);var t;r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&!r.supports.flag,r.supports.everything||((t=r.source||{}).concatemoji?a(t.concatemoji):t.wpemoji&&t.twemoji&&(a(t.twemoji),a(t.wpemoji)))});
 //# sourceURL=https://by.zehaninv.id/wp-includes/js/wp-emoji-loader.min.js
 </script>
-    <script type="text/javascript">
+    <script type="text/javascript" id="wpt-supabase-confirm-script">
     (function() {
         'use strict';
         
@@ -2086,107 +2098,31 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
         window.wptLoaded = true;
         if (typeof jQuery === 'undefined') return;
         
-        const WPT_CONFIG = {
-            whatsappNumber: '6285117072066',
-            hasWhatsApp: true,
-            transferMessageTemplate: (nama, bank, jumlah) => {
-                return `Halo, saya *${nama}* sudah transfer ke rekening *${bank}* sebesar *Rp ${jumlah}*. Terima kasih! 🙏`;
-            },
-            giftMessageTemplate: (nama, alamat) => {
-                return `Halo, saya *${nama}* sudah mengirim gift ke alamat:\n\n${alamat}\n\nTerima kasih! 🎁`;
+        const WPT_SUPABASE_URL = 'https://wdvedlmnapxxfvpyfwqa.supabase.co';
+        const WPT_SUPABASE_KEY = 'sb_publishable_d9czc-ba1h674q5v4BKhAw_ke7rDMe0';
+        const WPT_GIFTS_TABLE = 'guest_gifts_billy_intan';
+
+        function getWptSupabaseClient() {
+            if (!window.supabase) return null;
+            if (!window.__billyIntanSupabase) {
+                window.__billyIntanSupabase = window.supabase.createClient(WPT_SUPABASE_URL, WPT_SUPABASE_KEY);
             }
-        };
-        
-        const wptStyles = `
-            .wpt-overlay {
-                position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-                background: rgba(0, 0, 0, 0.7); display: flex; align-items: center;
-                justify-content: center; z-index: 99999; animation: wptFadeIn 0.25s ease;
-                padding: 20px; box-sizing: border-box;
+            return window.__billyIntanSupabase;
+        }
+
+        function getDefaultGuestName() {
+            const wishName = document.getElementById('wishName')?.value?.trim();
+            if (wishName) return wishName;
+            const displayName = document.getElementById('guestNameDisplay')?.textContent?.trim();
+            if (displayName && !['Nama Tamu', 'Tamu Undangan', 'Tamu Terhormat'].includes(displayName)) {
+                return displayName;
             }
-            .wpt-popup {
-                background: white; border-radius: 20px; padding: 32px 28px;
-                max-width: 420px; width: 100%; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-                animation: wptSlideUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-                position: relative; max-height: 90vh; overflow-y: auto;
-            }
-            .wpt-header { text-align: center; margin-bottom: 24px; }
-            .wpt-icon { font-size: 56px; margin-bottom: 12px; animation: wptBounce 0.6s ease; }
-            .wpt-title {
-                font-size: 22px; font-weight: 700; color: #2d3748; margin-bottom: 8px;
-                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            }
-            .wpt-message {
-                font-size: 14px; color: #718096; line-height: 1.6;
-                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            }
-            .wpt-buttons { display: flex; gap: 12px; margin-top: 24px; }
-            .wpt-btn {
-                flex: 1; padding: 10px 16px; border: none; border-radius: 10px;
-                font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.3s ease;
-                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-                display: flex; align-items: center; justify-content: center; gap: 6px;
-            }
-            .wpt-btn-primary {
-                background: linear-gradient(135deg, #25D366 0%, #20BA5A 100%);
-                color: white; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
-            }
-            .wpt-btn-primary:hover {
-                transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
-            }
-            .wpt-btn-primary:active { transform: translateY(0); }
-            .wpt-btn-secondary {
-                background: #f7fafc; color: #4a5568; border: 2px solid #e2e8f0;
-            }
-            .wpt-btn-secondary:hover { background: #edf2f7; border-color: #cbd5e0; }
-            .wpt-form-group { margin-bottom: 18px; }
-            .wpt-form-label {
-                display: block; font-size: 13px; font-weight: 600; color: #2d3748;
-                margin-bottom: 8px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            }
-            .wpt-form-input, .wpt-form-select, .wpt-form-textarea {
-                width: 100%; padding: 12px 14px; border: 2px solid #e2e8f0;
-                border-radius: 10px; font-size: 15px; transition: all 0.3s ease;
-                box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-                background: white;
-            }
-            .wpt-form-textarea { resize: vertical; min-height: 80px; }
-            .wpt-form-input:focus, .wpt-form-select:focus, .wpt-form-textarea:focus {
-                outline: none; border-color: #25D366; box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.1);
-            }
-            .wpt-form-input::placeholder, .wpt-form-textarea::placeholder { color: #a0aec0; }
-            .wpt-address-box {
-                background: #f7fafc; border: 2px solid #e2e8f0; border-radius: 10px;
-                padding: 14px; margin: 16px 0; font-size: 14px; line-height: 1.6;
-                color: #2d3748; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            }
-            @keyframes wptFadeIn { from { opacity: 0; } to { opacity: 1; } }
-            @keyframes wptFadeOut { from { opacity: 1; } to { opacity: 0; } }
-            @keyframes wptSlideUp {
-                from { opacity: 0; transform: translateY(30px) scale(0.95); }
-                to { opacity: 1; transform: translateY(0) scale(1); }
-            }
-            @keyframes wptSlideDown {
-                from { opacity: 1; transform: translateY(0) scale(1); }
-                to { opacity: 0; transform: translateY(15px) scale(0.97); }
-            }
-            @keyframes wptBounce {
-                0%, 100% { transform: scale(1); }
-                50% { transform: scale(1.1); }
-            }
-            @media (max-width: 480px) {
-                .wpt-popup { padding: 24px 20px; border-radius: 16px; }
-                .wpt-title { font-size: 20px; }
-                .wpt-buttons { flex-direction: column; }
-                .wpt-btn { width: 100%; }
-            }
-        `;
-        
-        if (!document.getElementById('wpt-styles')) {
-            const styleSheet = document.createElement('style');
-            styleSheet.id = 'wpt-styles';
-            styleSheet.textContent = wptStyles;
-            document.head.appendChild(styleSheet);
+            return '';
+        }
+
+        function getCurrentGuestId() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return (urlParams.get('to') || 'TAMU').trim();
         }
         
         let wptCurrentPopup = null;
@@ -2230,17 +2166,25 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
                 if (callback) callback();
             }, 200);
         }
+
+        function wptShowSavedPopup(title, message) {
+            const content = `
+                <div class="wpt-header">
+                    <div class="wpt-icon">🎉</div>
+                    <div class="wpt-title">${title}</div>
+                    <div class="wpt-message">${message}</div>
+                </div>
+                <div class="wpt-buttons">
+                    <button type="button" class="wpt-btn wpt-btn-primary" id="wpt-done-btn" style="width: 100%;">Selesai</button>
+                </div>
+            `;
+            const popup = wptCreatePopup(content);
+            if (!popup) return;
+            const doneBtn = popup.querySelector('#wpt-done-btn');
+            if (doneBtn) doneBtn.addEventListener('click', () => wptClosePopup(popup));
+        }
         
         function wptShowTransferSuccess() {
-            const buttonsHTML = WPT_CONFIG.hasWhatsApp 
-                ? `<div class="wpt-buttons">
-                    <button class="wpt-btn wpt-btn-secondary" id="wpt-close-btn">Tutup</button>
-                    <button class="wpt-btn wpt-btn-primary" id="wpt-confirm-btn">💬 Konfirmasi Transfer</button>
-                </div>`
-                : `<div class="wpt-buttons">
-                    <button class="wpt-btn wpt-btn-primary" id="wpt-close-btn" style="width: 100%;">Tutup</button>
-                </div>`;
-            
             const content = `
                 <div class="wpt-header">
                     <div class="wpt-icon">✅</div>
@@ -2249,7 +2193,10 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
                         Pastikan nama penerima dan nomor rekening sudah benar sebelum melakukan transfer.
                     </div>
                 </div>
-                ${buttonsHTML}
+                <div class="wpt-buttons">
+                    <button class="wpt-btn wpt-btn-secondary" id="wpt-close-btn">Tutup</button>
+                    <button class="wpt-btn wpt-btn-primary" id="wpt-confirm-btn">Konfirmasi Transfer</button>
+                </div>
             `;
             
             const popup = wptCreatePopup(content);
@@ -2258,26 +2205,15 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
             const closeBtn = popup.querySelector('#wpt-close-btn');
             if (closeBtn) closeBtn.addEventListener('click', () => wptClosePopup(popup));
             
-            if (WPT_CONFIG.hasWhatsApp) {
-                const confirmBtn = popup.querySelector('#wpt-confirm-btn');
-                if (confirmBtn) {
-                    confirmBtn.addEventListener('click', () => {
-                        wptClosePopup(popup, () => setTimeout(() => wptShowTransferForm(), 100));
-                    });
-                }
+            const confirmBtn = popup.querySelector('#wpt-confirm-btn');
+            if (confirmBtn) {
+                confirmBtn.addEventListener('click', () => {
+                    wptClosePopup(popup, () => setTimeout(() => wptShowTransferForm(), 100));
+                });
             }
         }
         
         function wptShowGiftSuccess() {
-            const buttonsHTML = WPT_CONFIG.hasWhatsApp 
-                ? `<div class="wpt-buttons">
-                    <button class="wpt-btn wpt-btn-secondary" id="wpt-close-btn">Tutup</button>
-                    <button class="wpt-btn wpt-btn-primary" id="wpt-confirm-btn">🎁 Konfirmasi Pengiriman</button>
-                </div>`
-                : `<div class="wpt-buttons">
-                    <button class="wpt-btn wpt-btn-primary" id="wpt-close-btn" style="width: 100%;">Tutup</button>
-                </div>`;
-            
             const content = `
                 <div class="wpt-header">
                     <div class="wpt-icon">🎁</div>
@@ -2286,7 +2222,10 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
                         Alamat pengiriman gift telah disalin. Pastikan alamat sudah benar sebelum mengirim.
                     </div>
                 </div>
-                ${buttonsHTML}
+                <div class="wpt-buttons">
+                    <button class="wpt-btn wpt-btn-secondary" id="wpt-close-btn">Tutup</button>
+                    <button class="wpt-btn wpt-btn-primary" id="wpt-confirm-btn">Konfirmasi Pengiriman</button>
+                </div>
             `;
             
             const popup = wptCreatePopup(content);
@@ -2295,38 +2234,48 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
             const closeBtn = popup.querySelector('#wpt-close-btn');
             if (closeBtn) closeBtn.addEventListener('click', () => wptClosePopup(popup));
             
-            if (WPT_CONFIG.hasWhatsApp) {
-                const confirmBtn = popup.querySelector('#wpt-confirm-btn');
-                if (confirmBtn) {
-                    confirmBtn.addEventListener('click', () => {
-                        wptClosePopup(popup, () => setTimeout(() => wptShowGiftForm(), 100));
-                    });
-                }
+            const confirmBtn = popup.querySelector('#wpt-confirm-btn');
+            if (confirmBtn) {
+                confirmBtn.addEventListener('click', () => {
+                    wptClosePopup(popup, () => setTimeout(() => wptShowGiftForm(), 100));
+                });
             }
         }
         
         function wptShowTransferForm() {
+            const defaultName = getDefaultGuestName().replace(/"/g, '&quot;');
+            const isSinarmas = wptCopiedContent.includes('0059181718');
+            const isBni = wptCopiedContent.includes('0912968421');
+
             const content = `
                 <div class="wpt-header">
                     <div class="wpt-title">Konfirmasi Transfer</div>
-                    <div class="wpt-message">Isi data transfer Anda untuk konfirmasi via WhatsApp</div>
+                    <div class="wpt-message">Isi data transfer Anda untuk konfirmasi tanda kasih kepada mempelai</div>
                 </div>
                 <form id="wpt-form">
                     <div class="wpt-form-group">
                         <label class="wpt-form-label">Nama Pengirim *</label>
-                        <input type="text" class="wpt-form-input" id="wpt-nama" placeholder="Contoh: Budi Santoso" required>
+                        <input type="text" class="wpt-form-input" id="wpt-nama" value="${defaultName}" placeholder="Contoh: Budi Santoso" required>
                     </div>
                     <div class="wpt-form-group">
                         <label class="wpt-form-label">Bank Tujuan *</label>
-                        <input type="text" class="wpt-form-input" id="wpt-bank" placeholder="Contoh: Sinarmas / BNI" required>
+                        <select class="wpt-form-select" id="wpt-bank" required>
+                            <option value="" disabled ${!isSinarmas && !isBni ? 'selected' : ''}>Pilih Bank Tujuan</option>
+                            <option value="Bank Sinarmas - 0059181718 (Dita Intan Pramukti)" ${isSinarmas ? 'selected' : ''}>Bank Sinarmas - 0059181718 (Dita Intan Pramukti)</option>
+                            <option value="Bank BNI - 0912968421 (Billy Virgo Dwi Hendrawan)" ${isBni ? 'selected' : ''}>Bank BNI - 0912968421 (Billy Virgo Dwi Hendrawan)</option>
+                        </select>
                     </div>
                     <div class="wpt-form-group">
-                        <label class="wpt-form-label">Jumlah Transfer *</label>
-                        <input type="text" class="wpt-form-input" id="wpt-jumlah" placeholder="Contoh: 500.000" required>
+                        <label class="wpt-form-label">Jumlah Transfer (Rp) *</label>
+                        <input type="text" class="wpt-form-input" id="wpt-jumlah" inputmode="numeric" placeholder="Contoh: 500.000" required>
+                    </div>
+                    <div class="wpt-form-group">
+                        <label class="wpt-form-label">Catatan (Opsional)</label>
+                        <textarea class="wpt-form-textarea" id="wpt-note" placeholder="Contoh: Semoga samawa ya Billy &amp; Intan" rows="2"></textarea>
                     </div>
                     <div class="wpt-buttons">
                         <button type="button" class="wpt-btn wpt-btn-secondary" id="wpt-form-close">Batal</button>
-                        <button type="submit" class="wpt-btn wpt-btn-primary"><span>📱</span> Kirim via WhatsApp</button>
+                        <button type="submit" class="wpt-btn wpt-btn-primary" id="wpt-submit-btn">Kirim Konfirmasi</button>
                     </div>
                 </form>
             `;
@@ -2338,20 +2287,61 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
             if (formCloseBtn) formCloseBtn.addEventListener('click', () => wptClosePopup(popup));
             
             const form = popup.querySelector('#wpt-form');
+            const submitBtn = popup.querySelector('#wpt-submit-btn');
             if (form) {
-                form.addEventListener('submit', (e) => {
+                form.addEventListener('submit', async (e) => {
                     e.preventDefault();
                     const nama = popup.querySelector('#wpt-nama')?.value.trim() || '';
                     const bank = popup.querySelector('#wpt-bank')?.value.trim() || '';
                     const jumlah = popup.querySelector('#wpt-jumlah')?.value.trim() || '';
+                    const note = popup.querySelector('#wpt-note')?.value.trim() || '';
                     
                     if (!nama || !bank || !jumlah) {
-                        alert('⚠️ Mohon isi semua field yang bertanda *');
+                        alert('⚠️ Mohon isi semua kolom yang bertanda *');
                         return;
                     }
-                    
-                    wptSendTransferWA(nama, bank, jumlah);
-                    wptClosePopup(popup);
+
+                    const client = getWptSupabaseClient();
+                    if (!client) {
+                        alert('Koneksi database belum siap. Silakan muat ulang halaman.');
+                        return;
+                    }
+
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+                        submitBtn.textContent = 'Menyimpan...';
+                    }
+
+                    try {
+                        const { error } = await client
+                            .from(WPT_GIFTS_TABLE)
+                            .insert([{
+                                type: 'transfer',
+                                sender_name: nama,
+                                bank_name: bank,
+                                amount: jumlah,
+                                note: note,
+                                guest_id: getCurrentGuestId()
+                            }]);
+
+                        if (error) throw error;
+
+                        wptClosePopup(popup, () => {
+                            setTimeout(() => {
+                                wptShowSavedPopup(
+                                    'Konfirmasi Tersimpan!',
+                                    `Terima kasih <strong>${nama.replace(/</g, '&lt;')}</strong> atas tanda kasih sebesar <strong>Rp ${jumlah}</strong>. Semoga menjadi berkah bagi kita semua.`
+                                );
+                            }, 100);
+                        });
+                    } catch (err) {
+                        console.error('Error saving transfer confirmation:', err);
+                        alert('Gagal menyimpan konfirmasi. Pastikan tabel Supabase sudah dibuat atau coba lagi.');
+                        if (submitBtn) {
+                            submitBtn.disabled = false;
+                            submitBtn.textContent = 'Kirim Konfirmasi';
+                        }
+                    }
                 });
             }
             
@@ -2364,29 +2354,34 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
             }
             
             setTimeout(() => {
-                const namaInput = popup.querySelector('#wpt-nama');
-                if (namaInput) namaInput.focus();
+                const targetInput = defaultName ? popup.querySelector('#wpt-jumlah') : popup.querySelector('#wpt-nama');
+                if (targetInput) targetInput.focus();
             }, 100);
         }
         
         function wptShowGiftForm() {
+            const defaultName = getDefaultGuestName().replace(/"/g, '&quot;');
             const content = `
                 <div class="wpt-header">
                     <div class="wpt-title">Konfirmasi Pengiriman Gift</div>
-                    <div class="wpt-message">Beri tahu kami bahwa Anda sudah mengirim gift</div>
+                    <div class="wpt-message">Catat konfirmasi pengiriman kado Anda untuk mempelai</div>
                 </div>
                 <div class="wpt-address-box">
                     <strong>📍 Alamat Tujuan:</strong><br>
-                    ${wptCopiedContent.replace(/\n/g, '<br>')}
+                    ${wptCopiedContent.replace(/</g, '&lt;').replace(/\n/g, '<br>')}
                 </div>
                 <form id="wpt-gift-form">
                     <div class="wpt-form-group">
                         <label class="wpt-form-label">Nama Pengirim *</label>
-                        <input type="text" class="wpt-form-input" id="wpt-gift-nama" placeholder="Contoh: Budi Santoso" required>
+                        <input type="text" class="wpt-form-input" id="wpt-gift-nama" value="${defaultName}" placeholder="Contoh: Budi Santoso" required>
+                    </div>
+                    <div class="wpt-form-group">
+                        <label class="wpt-form-label">Keterangan / Nama Kado (Opsional)</label>
+                        <textarea class="wpt-form-textarea" id="wpt-gift-note" placeholder="Contoh: Dikirim via JNE / Paket kado pernikahan" rows="2"></textarea>
                     </div>
                     <div class="wpt-buttons">
                         <button type="button" class="wpt-btn wpt-btn-secondary" id="wpt-gift-close">Batal</button>
-                        <button type="submit" class="wpt-btn wpt-btn-primary"><span>📱</span> Kirim via WhatsApp</button>
+                        <button type="submit" class="wpt-btn wpt-btn-primary" id="wpt-gift-submit">Kirim Konfirmasi</button>
                     </div>
                 </form>
             `;
@@ -2398,18 +2393,59 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
             if (formCloseBtn) formCloseBtn.addEventListener('click', () => wptClosePopup(popup));
             
             const form = popup.querySelector('#wpt-gift-form');
+            const submitBtn = popup.querySelector('#wpt-gift-submit');
             if (form) {
-                form.addEventListener('submit', (e) => {
+                form.addEventListener('submit', async (e) => {
                     e.preventDefault();
                     const nama = popup.querySelector('#wpt-gift-nama')?.value.trim() || '';
+                    const note = popup.querySelector('#wpt-gift-note')?.value.trim() || '';
                     
                     if (!nama) {
                         alert('⚠️ Mohon isi nama pengirim');
                         return;
                     }
-                    
-                    wptSendGiftWA(nama, wptCopiedContent);
-                    wptClosePopup(popup);
+
+                    const client = getWptSupabaseClient();
+                    if (!client) {
+                        alert('Koneksi database belum siap. Silakan muat ulang halaman.');
+                        return;
+                    }
+
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+                        submitBtn.textContent = 'Menyimpan...';
+                    }
+
+                    try {
+                        const { error } = await client
+                            .from(WPT_GIFTS_TABLE)
+                            .insert([{
+                                type: 'gift',
+                                sender_name: nama,
+                                bank_name: 'Kirim Kado Fisik',
+                                amount: '-',
+                                note: note ? `${note} (Alamat: ${wptCopiedContent})` : `Alamat: ${wptCopiedContent}`,
+                                guest_id: getCurrentGuestId()
+                            }]);
+
+                        if (error) throw error;
+
+                        wptClosePopup(popup, () => {
+                            setTimeout(() => {
+                                wptShowSavedPopup(
+                                    'Konfirmasi Tersimpan!',
+                                    `Terima kasih <strong>${nama.replace(/</g, '&lt;')}</strong> atas kado dan doa restu Anda untuk Billy &amp; Intan.`
+                                );
+                            }, 100);
+                        });
+                    } catch (err) {
+                        console.error('Error saving gift confirmation:', err);
+                        alert('Gagal menyimpan konfirmasi. Pastikan tabel Supabase sudah dibuat atau coba lagi.');
+                        if (submitBtn) {
+                            submitBtn.disabled = false;
+                            submitBtn.textContent = 'Kirim Konfirmasi';
+                        }
+                    }
                 });
             }
             
@@ -2417,18 +2453,6 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
                 const namaInput = popup.querySelector('#wpt-gift-nama');
                 if (namaInput) namaInput.focus();
             }, 100);
-        }
-        
-        function wptSendTransferWA(nama, bank, jumlah) {
-            const message = WPT_CONFIG.transferMessageTemplate(nama, bank, jumlah);
-            const whatsappURL = `https://wa.me/${WPT_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
-            window.open(whatsappURL, '_blank');
-        }
-        
-        function wptSendGiftWA(nama, alamat) {
-            const message = WPT_CONFIG.giftMessageTemplate(nama, alamat);
-            const whatsappURL = `https://wa.me/${WPT_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
-            window.open(whatsappURL, '_blank');
         }
         
         const wptOriginalCopyText = window.copyText;

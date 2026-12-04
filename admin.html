@@ -275,6 +275,56 @@
             color: #888;
         }
         .close-btn:hover { color: var(--primary); }
+
+        .top-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .summary-card {
+            background: var(--tan);
+            border: 1px solid var(--dark-tan);
+            border-radius: 10px;
+            padding: 12px 16px;
+        }
+
+        .summary-label {
+            font-size: 0.78rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .summary-value {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .badge-transfer {
+            background-color: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .badge-gift {
+            background-color: #f3e5f5;
+            color: #6a1b9a;
+        }
+
+        #giftsLoader {
+            text-align: center;
+            padding: 20px;
+            font-style: italic;
+            color: var(--accent);
+        }
     </style>
 </head>
 <body>
@@ -285,9 +335,14 @@
                 <h1>Manajemen Buku Tamu</h1>
                 <div class="subtitle">The Wedding of Billy &amp; Intan &bull; 8 &amp; 18 Januari 2027</div>
             </div>
-            <button class="guest-btn" onclick="openWishesModal()" style="background-color: var(--accent);">
-                <i class="fas fa-comments"></i> Manajemen Ucapan
-            </button>
+            <div class="top-actions">
+                <button class="guest-btn" onclick="openGiftsModal()" style="background-color: #4d6b53;">
+                    <i class="fas fa-wallet"></i> Konfirmasi Transfer
+                </button>
+                <button class="guest-btn" onclick="openWishesModal()" style="background-color: var(--accent);">
+                    <i class="fas fa-comments"></i> Manajemen Ucapan
+                </button>
+            </div>
         </div>
 
         <form class="guest-form" id="guestForm">
@@ -349,6 +404,47 @@
         </div>
     </div>
 
+    <!-- Modal for Transfer & Gift Confirmations -->
+    <div id="giftsAdminModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Konfirmasi Transfer &amp; Gift</h2>
+                <button class="close-btn" onclick="closeGiftsModal()">&times;</button>
+            </div>
+            <div class="summary-grid" id="giftsSummary" style="display: none;">
+                <div class="summary-card">
+                    <div class="summary-label">Total Konfirmasi Transfer</div>
+                    <div class="summary-value" id="summaryTransferCount">0</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">Total Nominal Transfer</div>
+                    <div class="summary-value" id="summaryTransferTotal">Rp 0</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-label">Konfirmasi Kado Fisik</div>
+                    <div class="summary-value" id="summaryGiftCount">0</div>
+                </div>
+            </div>
+            <div id="giftsLoader">Memuat data konfirmasi transfer...</div>
+            <div class="table-responsive">
+                <table id="giftsTable" style="display: none; width: 100%;">
+                    <thead>
+                        <tr>
+                            <th width="5%">No</th>
+                            <th width="22%">Nama Pengirim</th>
+                            <th width="28%">Jenis &amp; Bank Tujuan</th>
+                            <th width="35%">Nominal &amp; Catatan</th>
+                            <th width="10%">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="giftsTableBody">
+                        <!-- Transfer & gift confirmations go here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
     <script>
         // --- SUPABASE INITIALIZATION (Tabel Khusus Billy & Intan) ---
         const supabaseUrl = 'https://wdvedlmnapxxfvpyfwqa.supabase.co';
@@ -357,6 +453,7 @@
 
         const GUEST_TABLE = 'guest_list_billy_intan';
         const WISHES_TABLE = 'guest_wishes_billy_intan';
+        const GIFTS_TABLE = 'guest_gifts_billy_intan';
 
         const guestForm = document.getElementById('guestForm');
         const guestNameInput = document.getElementById('guestName');
@@ -714,6 +811,155 @@ Semoga bisa hadir dan memberikan doa restu ya, terima kasih banyak 🙏😊`;
                 await fetchAdminWishes();
             } catch (error) {
                 console.error('Error deleting wish:', error);
+                alert('Gagal menghapus: ' + (error.message || error.details || error.hint || 'Tidak diketahui. Periksa console/RLS Supabase.'));
+            }
+        };
+
+        // --- TRANSFER & GIFT CONFIRMATIONS MANAGEMENT ---
+        const giftsModal = document.getElementById('giftsAdminModal');
+        const giftsTable = document.getElementById('giftsTable');
+        const giftsTableBody = document.getElementById('giftsTableBody');
+        const giftsLoader = document.getElementById('giftsLoader');
+        const giftsSummary = document.getElementById('giftsSummary');
+
+        function formatRupiah(num) {
+            return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+        }
+
+        function parseAmountNumber(str) {
+            const digits = String(str || '').replace(/[^0-9]/g, '');
+            return digits ? parseInt(digits, 10) : 0;
+        }
+
+        window.openGiftsModal = async function() {
+            giftsModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+            await fetchAdminGifts();
+        };
+
+        window.closeGiftsModal = function() {
+            giftsModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        };
+
+        window.addEventListener('click', (e) => {
+            if (e.target === giftsModal) closeGiftsModal();
+        });
+
+        async function fetchAdminGifts() {
+            try {
+                giftsLoader.style.display = 'block';
+                giftsTable.style.display = 'none';
+                giftsSummary.style.display = 'none';
+
+                const { data: giftsData, error: giftsError } = await supabaseClient
+                    .from(GIFTS_TABLE)
+                    .select('*')
+                    .order('created_at', { ascending: false });
+
+                if (giftsError) throw giftsError;
+
+                const { data: guestsData } = await supabaseClient
+                    .from(GUEST_TABLE)
+                    .select('id, name');
+
+                const guestMap = {};
+                if (guestsData) {
+                    guestsData.forEach(g => { guestMap[g.id] = g.name; });
+                }
+
+                const items = giftsData || [];
+                let transferCount = 0;
+                let transferSum = 0;
+                let giftCount = 0;
+
+                items.forEach(item => {
+                    if (item.type === 'gift') {
+                        giftCount++;
+                    } else {
+                        transferCount++;
+                        transferSum += parseAmountNumber(item.amount);
+                    }
+                });
+
+                document.getElementById('summaryTransferCount').textContent = String(transferCount);
+                document.getElementById('summaryTransferTotal').textContent = formatRupiah(transferSum);
+                document.getElementById('summaryGiftCount').textContent = String(giftCount);
+
+                giftsLoader.style.display = 'none';
+                giftsSummary.style.display = 'grid';
+                giftsTable.style.display = 'table';
+                giftsTableBody.innerHTML = '';
+
+                if (items.length === 0) {
+                    giftsTableBody.innerHTML = `<tr><td colspan="5" class="empty-state">Belum ada konfirmasi transfer atau gift.</td></tr>`;
+                    return;
+                }
+
+                items.forEach((item, index) => {
+                    const isGift = item.type === 'gift';
+                    const typeBadge = isGift
+                        ? '<span class="status-badge badge-gift" style="font-size:0.75rem;">Kado Fisik</span>'
+                        : '<span class="status-badge badge-transfer" style="font-size:0.75rem;">Transfer</span>';
+
+                    let guestInfo = '';
+                    if (item.guest_id && item.guest_id !== 'TAMU') {
+                        const realName = guestMap[item.guest_id];
+                        guestInfo = realName
+                            ? `<br><small style="color:#2c7be5; font-weight:600;">Tamu: ${escapeHtml(realName)}</small>`
+                            : `<br><small style="color:#666;">ID: ${escapeHtml(item.guest_id)}</small>`;
+                    } else {
+                        guestInfo = `<br><small style="color:#999;font-style:italic;">(Tamu Publik)</small>`;
+                    }
+
+                    const amountDisplay = isGift
+                        ? '<span style="color:#666;">-</span>'
+                        : `<strong style="color:#155724; font-size:0.98rem;">Rp ${escapeHtml(item.amount || '0')}</strong>`;
+
+                    const noteDisplay = item.note
+                        ? `<div style="margin-top:4px; font-size:0.86rem; color:#444;">${escapeHtml(item.note)}</div>`
+                        : '';
+
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${index + 1}</td>
+                        <td><strong>${escapeHtml(item.sender_name)}</strong> ${guestInfo}</td>
+                        <td>
+                            ${typeBadge}
+                            <div style="margin-top:6px; font-size:0.86rem; color:#333;">${escapeHtml(item.bank_name || '-')}</div>
+                        </td>
+                        <td>
+                            ${amountDisplay}
+                            ${noteDisplay}
+                            <small style="color:#999; display:block; margin-top:5px;">${formatDate(item.created_at)}</small>
+                        </td>
+                        <td>
+                            <button class="action-btn" onclick="deleteGift('${escapeHtml(item.id)}')" title="Hapus Data">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    `;
+                    giftsTableBody.appendChild(tr);
+                });
+            } catch (error) {
+                console.error('Error fetching gifts:', error);
+                giftsLoader.innerHTML = '<span style="color:red;">Gagal memuat konfirmasi transfer. Pastikan tabel <b>guest_gifts_billy_intan</b> sudah dibuat di Supabase (jalankan SQL terbaru).</span>';
+            }
+        }
+
+        window.deleteGift = async function(id) {
+            if (!confirm('Apakah Anda yakin ingin menghapus data konfirmasi ini?')) return;
+
+            try {
+                const { error } = await supabaseClient
+                    .from(GIFTS_TABLE)
+                    .delete()
+                    .eq('id', id);
+
+                if (error) throw error;
+                await fetchAdminGifts();
+            } catch (error) {
+                console.error('Error deleting gift:', error);
                 alert('Gagal menghapus: ' + (error.message || error.details || error.hint || 'Tidak diketahui. Periksa console/RLS Supabase.'));
             }
         };
