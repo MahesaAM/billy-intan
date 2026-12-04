@@ -291,10 +291,9 @@
         <form class="guest-form" id="guestForm">
             <input type="text" id="guestName" class="guest-input" placeholder="Nama Tamu (contoh: Budi Setiawan)" required>
             <select id="guestSession" class="guest-input" required>
-                <option value="" disabled selected>Pilih Acara / Sesi</option>
-                <option value="Akad Nikah &amp; Resepsi (Jumat, 8 Jan 2027 • 10.00-15.00 WIB)">Akad Nikah &amp; Resepsi (8 Jan 2027 • 10.00-15.00 WIB)</option>
-                <option value="Unduh Mantu (Senin, 18 Jan 2027 • 11.00-14.00 WIB)">Unduh Mantu (18 Jan 2027 • 11.00-14.00 WIB)</option>
-                <option value="Akad Nikah, Resepsi &amp; Unduh Mantu">Akad Nikah, Resepsi &amp; Unduh Mantu</option>
+                <option value="" disabled selected>Pilih Acara</option>
+                <option value="Resepsi">Resepsi</option>
+                <option value="Unduh Mantu">Unduh Mantu</option>
             </select>
             <button type="submit" class="guest-btn" id="submitBtn">
                 <i class="fas fa-plus"></i> Tambah Tamu
@@ -434,16 +433,10 @@
             const guestSession = guest.session || '';
 
             let eventDetail = '';
-            if (guestSession.includes('Unduh Mantu') && !guestSession.includes('Akad Nikah')) {
+            if (guestSession.toLowerCase().includes('unduh mantu')) {
                 eventDetail = `📅 Tanggal: Senin, 18 Januari 2027
 ⏰ Pukul: 11.00 - 14.00 WIB
 📍 Lokasi: Kediaman Mempelai Pria (Jalan Bukit Leyangan Serasi III Perumnas Leyangan Damai 01/09 Kecamatan Ungaran Timur, Kabupaten Semarang)`;
-            } else if (guestSession.includes('Akad Nikah') && guestSession.includes('Unduh Mantu')) {
-                eventDetail = `📅 Akad Nikah & Resepsi: Jumat, 8 Januari 2027 (10.00 - 15.00 WIB)
-📍 Rumah Mempelai Wanita (Ds. Sokokukon RT 002/RW : 002, Margorejo, Pati)
-
-📅 Unduh Mantu: Senin, 18 Januari 2027 (11.00 - 14.00 WIB)
-📍 Kediaman Mempelai Pria (Jalan Bukit Leyangan Serasi III Perumnas Leyangan Damai 01/09 Kecamatan Ungaran Timur, Kabupaten Semarang)`;
             } else {
                 eventDetail = `📅 Tanggal: Jumat, 8 Januari 2027
 ⏰ Pukul: 10.00 - 15.00 WIB
