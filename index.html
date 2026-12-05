@@ -843,7 +843,12 @@ function enableScroll() {
 function _playAudio(){
     if(!ytMusicPlaying) {
         if(document.body.contains(document.getElementById("song"))) {
-    		document.getElementById("song").play();
+    		var songEl = document.getElementById("song");
+    		songEl.muted = false;
+    		if (songEl.readyState >= 1 && (songEl.currentTime < 23 || songEl.currentTime >= 105)) {
+    			songEl.currentTime = 23;
+    		}
+    		songEl.play();
     		isYT = false;
     	} else {
     		isYT = true;
@@ -919,7 +924,7 @@ function _pauseAudio(){
 				<div class="elementor-element elementor-element-581bac62 animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="581bac62" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;zoomIn&quot;}" data-widget_type="heading.default">
 					<h1 class="elementor-heading-title elementor-size-default">8  Januari  2027</h1>				</div>
 				<div class="elementor-element elementor-element-2f0c616b animated-slow elementor-invisible elementor-widget elementor-widget-heading" data-id="2f0c616b" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;zoomIn&quot;}" data-widget_type="heading.default">
-					<h1 class="elementor-heading-title elementor-size-default">#BillyIntan</h1>				</div>
+					<h1 class="elementor-heading-title elementor-size-default">#TANparaguBILangsah</h1>				</div>
 				<div class="elementor-element elementor-element-7675a8cb elementor-align-center elementor-mobile-align-center animated-slow elementor-invisible elementor-widget elementor-widget-button" data-id="7675a8cb" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation_mobile&quot;:&quot;fadeInDown&quot;,&quot;_animation&quot;:&quot;zoomIn&quot;}" data-widget_type="button.default">
 										<a class="elementor-button elementor-size-sm" role="button">
 						<span class="elementor-button-content-wrapper">
@@ -1142,7 +1147,7 @@ function _pauseAudio(){
 				<div class="elementor-element elementor-element-2f7d11f3 elementor-widget elementor-widget-heading" data-id="2f7d11f3" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
 					<p class="elementor-heading-title elementor-size-default">Alamat Penerima</p>				</div>
 				<div class="elementor-element elementor-element-2b585f05 elementor-widget elementor-widget-heading" data-id="2b585f05" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
-					<p class="elementor-heading-title elementor-size-default">Ds. Sokokukon RT 002/RW : 002, Margorejo, Pati</p>				</div>
+					<p class="elementor-heading-title elementor-size-default">Jalan Bukit Leyangan Serasi III Perumnas Leyangan Damai 01/09 Kecamatan Ungaran Timur, Kabupaten Semarang</p>				</div>
 				<div class="elementor-element elementor-element-57648db9 elementor-align-center elementor-widget elementor-widget-weddingpress-copy-text" data-id="57648db9" data-element_type="widget" data-e-type="widget" data-widget_type="weddingpress-copy-text.default">
 				<div class="elementor-widget-container">
 							
@@ -1150,7 +1155,7 @@ function _pauseAudio(){
 
 		<div class="head-title"></div>
 		<div class="elementor-button-wrapper">
-						<div class="copy-content spancontent" style="display: none;">Ds. Sokokukon RT 002/RW : 002, Margorejo, Pati</div>
+						<div class="copy-content spancontent" style="display: none;">Jalan Bukit Leyangan Serasi III Perumnas Leyangan Damai 01/09 Kecamatan Ungaran Timur, Kabupaten Semarang</div>
 				
 			<a style="cursor:pointer;" onclick="copyText(this)" data-message="berhasil disalin" class="elementor-button" role="button">
 				
@@ -1394,7 +1399,7 @@ btnAmplop.onclick = function() {
 				<div class="elementor-element elementor-element-58b6277b elementor-widget elementor-widget-heading" data-id="58b6277b" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
 					<p class="elementor-heading-title elementor-size-default">Alamat Penerima</p>				</div>
 				<div class="elementor-element elementor-element-7baa8724 elementor-widget elementor-widget-heading" data-id="7baa8724" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
-					<p class="elementor-heading-title elementor-size-default">Ds. Sokokukon RT 002/RW : 002, Margorejo, Pati</p>				</div>
+					<p class="elementor-heading-title elementor-size-default">Jalan Bukit Leyangan Serasi III Perumnas Leyangan Damai 01/09 Kecamatan Ungaran Timur, Kabupaten Semarang</p>				</div>
 				<div class="elementor-element elementor-element-3e83c141 elementor-align-center elementor-widget elementor-widget-weddingpress-copy-text" data-id="3e83c141" data-element_type="widget" data-e-type="widget" data-widget_type="weddingpress-copy-text.default">
 				<div class="elementor-widget-container">
 							
@@ -1402,7 +1407,7 @@ btnAmplop.onclick = function() {
 
 		<div class="head-title"></div>
 		<div class="elementor-button-wrapper">
-						<div class="copy-content spancontent" style="display: none;">Ds. Sokokukon RT 002/RW : 002, Margorejo, Pati</div>
+						<div class="copy-content spancontent" style="display: none;">Jalan Bukit Leyangan Serasi III Perumnas Leyangan Damai 01/09 Kecamatan Ungaran Timur, Kabupaten Semarang</div>
 				
 			<a style="cursor:pointer;" onclick="copyText(this)" data-message="berhasil disalin" class="elementor-button" role="button">
 				
@@ -1696,7 +1701,7 @@ btnAmplop.onclick = function() {
 				<div class="elementor-element elementor-element-74e3ca11 elementor-view-stacked elementor-shape-circle elementor-widget elementor-widget-wds_audio elementor-sticky" data-id="74e3ca11" data-element_type="widget" data-e-type="widget" data-settings="{&quot;sticky&quot;:&quot;bottom&quot;,&quot;sticky_on&quot;:[&quot;desktop&quot;,&quot;tablet&quot;,&quot;mobile&quot;],&quot;sticky_offset&quot;:0,&quot;sticky_effects_offset&quot;:0,&quot;sticky_anchor_link_offset&quot;:0}" data-widget_type="wds_audio.default" style="">
 				<div class="elementor-widget-container">
 					<script type="text/javascript">
-var WdsAudio = {"source":"url","audio_link":"https:\/\/by.ourevent.id\/wp-content\/uploads\/user\/1\/762\/762DccMAF0G.mp3","audio_start":"","audio_end":"","autoplay":false}
+var WdsAudio = {"source":"url","audio_link":"music\/KUSUMA%20WIJAYA%20-%20PAWESTRI%20-%20OFFICIAL%20MUSIC%20VIDEO.mp3","audio_start":"23","audio_end":"105","autoplay":false}
 </script>
 
 
@@ -1715,8 +1720,8 @@ var WdsAudio = {"source":"url","audio_link":"https:\/\/by.ourevent.id\/wp-conten
 
 				
 										
-					<audio id="song" loop="">
-						<source src="https://by.ourevent.id/wp-content/uploads/user/1/762/762DccMAF0G.mp3" type="audio/mp3">
+					<audio id="song" loop="" preload="auto">
+						<source src="music/KUSUMA%20WIJAYA%20-%20PAWESTRI%20-%20OFFICIAL%20MUSIC%20VIDEO.mp3" type="audio/mpeg">
 					</audio>
 
 				
@@ -2670,7 +2675,19 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
     window.addEventListener('wheel', pauseOnManualScroll, { passive: true });
     window.addEventListener('touchstart', pauseOnManualScroll, { passive: true });
 
-    // --- MUSIC PLAY / MUTE STATE ---
+    // --- MUSIC PLAY / MUTE STATE (Loop 0:23 - 1:45 / 23s - 105s) ---
+    const AUDIO_START_SEC = 23;
+    const AUDIO_END_SEC = 105;
+
+    function enforceAudioRange() {
+        if (!audioEl || audioEl.readyState < 1) return;
+        if (audioEl.currentTime < AUDIO_START_SEC || audioEl.currentTime >= AUDIO_END_SEC) {
+            try {
+                audioEl.currentTime = AUDIO_START_SEC;
+            } catch (e) {}
+        }
+    }
+
     function updateMusicBtnUI() {
         if (!btnMusic || !audioEl) return;
         const isPlaying = !audioEl.paused && !audioEl.muted;
@@ -2693,9 +2710,25 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
     }
 
     if (audioEl) {
-        audioEl.addEventListener('play', updateMusicBtnUI);
+        audioEl.addEventListener('loadedmetadata', enforceAudioRange);
+        audioEl.addEventListener('play', function () {
+            enforceAudioRange();
+            updateMusicBtnUI();
+        });
+        audioEl.addEventListener('playing', enforceAudioRange);
+        audioEl.addEventListener('timeupdate', function () {
+            if (audioEl.currentTime >= AUDIO_END_SEC) {
+                audioEl.currentTime = AUDIO_START_SEC;
+                if (audioEl.paused && !audioEl.muted) {
+                    audioEl.play().catch(function () {});
+                }
+            }
+        });
         audioEl.addEventListener('pause', updateMusicBtnUI);
         audioEl.addEventListener('volumechange', updateMusicBtnUI);
+        if (audioEl.readyState >= 1) {
+            enforceAudioRange();
+        }
     }
 
     if (btnMusic) {
@@ -2710,6 +2743,7 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
                 }
             } else {
                 audioEl.muted = false;
+                enforceAudioRange();
                 const playPromise = audioEl.play();
                 if (playPromise && typeof playPromise.catch === 'function') {
                     playPromise.catch(function (err) {
