@@ -5,22 +5,36 @@ html.page-preloading body {
 }
 
 /* Elementor entrance effects must not hide content until a scroll observer runs. */
-.elementor-element.elementor-invisible:not(.elementor-element-1328faf1),
-.elementor-element[data-settings*="_animation"]:not(.elementor-element-1328faf1),
-.elementor-element.animated:not(.elementor-element-1328faf1) {
+.elementor-element.elementor-invisible:not(.motion-name),
+.elementor-element[data-settings*="_animation"]:not(.motion-name),
+.elementor-element.animated:not(.motion-name) {
 	visibility: visible !important;
 	opacity: 1 !important;
 	transform: none !important;
 	animation: none !important;
 }
 
-/* Keep the cover names still until loading ends, then restore their zoom-in entrance. */
-.elementor-element.elementor-element-1328faf1.animated.zoomIn:not(.name-animation-ready) {
-	animation: none !important;
+/* Reveal the three main names when the motion title section appears. */
+.motion-name {
+	visibility: visible !important;
 }
 
-.elementor-element.elementor-element-1328faf1.animated.zoomIn.name-animation-ready {
-	animation: invitation-name-zoom-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) 400ms both !important;
+.motion-name:not(.name-animation-ready) {
+	animation: none !important;
+	opacity: 1 !important;
+	transform: none !important;
+}
+
+.motion-name.name-animation-ready {
+	animation: invitation-name-zoom-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) both !important;
+}
+
+.motion-name--billy { --name-animation-delay: 0ms; }
+.motion-name--ampersand { --name-animation-delay: 140ms; }
+.motion-name--intan { --name-animation-delay: 280ms; }
+
+.motion-name.name-animation-ready {
+	animation-delay: var(--name-animation-delay, 0ms) !important;
 }
 
 @keyframes invitation-name-zoom-in {
@@ -86,7 +100,7 @@ html.page-preloading body {
 	.site-preloader__spinner { animation-duration: 1800ms; }
 	#site-preloader,
 	.site-preloader__track span { transition-duration: 0ms; }
-	.elementor-element.elementor-element-1328faf1 { animation: none !important; opacity: 1 !important; transform: none !important; }
+	.motion-name { animation: none !important; opacity: 1 !important; transform: none !important; }
 }
 
 @media (scripting: none) {

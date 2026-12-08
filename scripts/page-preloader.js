@@ -45,8 +45,6 @@
 	function finish() {
 		if (finished) return;
 		finished = true;
-		const coverNames = document.querySelector('.elementor-element-1328faf1');
-		if (coverNames) coverNames.classList.add('name-animation-ready');
 		if (progressBar) progressBar.style.width = '100%';
 		if (progressTrack) progressTrack.setAttribute('aria-valuenow', '100');
 		document.documentElement.classList.remove('page-preloading');
