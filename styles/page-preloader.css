@@ -4,6 +4,16 @@ html.page-preloading body {
 	height: 100%;
 }
 
+/* Elementor entrance effects must not hide content until a scroll observer runs. */
+.elementor-element.elementor-invisible,
+.elementor-element[data-settings*="_animation"],
+.elementor-element.animated {
+	visibility: visible !important;
+	opacity: 1 !important;
+	transform: none !important;
+	animation: none !important;
+}
+
 #site-preloader {
 	position: fixed;
 	inset: 0;

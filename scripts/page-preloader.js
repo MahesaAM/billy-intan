@@ -14,6 +14,29 @@
 	const backgroundUrls = new Set();
 	let finished = false;
 
+	function makeImageEager(image) {
+		if (!(image instanceof HTMLImageElement)) return;
+		if (image.loading !== 'eager') image.loading = 'eager';
+		if (image.decoding !== 'async') image.decoding = 'async';
+	}
+
+	document.querySelectorAll('img').forEach(makeImageEager);
+	new MutationObserver(function (mutations) {
+		for (const mutation of mutations) {
+			if (mutation.type === 'attributes') makeImageEager(mutation.target);
+			for (const node of mutation.addedNodes) {
+				if (node.nodeType !== Node.ELEMENT_NODE) continue;
+				if (node.matches('img')) makeImageEager(node);
+				node.querySelectorAll('img').forEach(makeImageEager);
+			}
+		}
+	}).observe(document.documentElement, {
+		attributes: true,
+		attributeFilter: ['loading'],
+		childList: true,
+		subtree: true
+	});
+
 	function updateProgress(done, total) {
 		const percentage = total ? Math.round((done / total) * 100) : 100;
 		if (progressBar) progressBar.style.width = percentage + '%';
@@ -49,7 +72,7 @@
 				resolve();
 			};
 
-			image.loading = 'eager';
+			makeImageEager(image);
 			if (image.complete) {
 				settle();
 				return;
