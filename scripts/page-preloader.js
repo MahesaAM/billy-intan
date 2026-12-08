@@ -7,7 +7,6 @@
 		return;
 	}
 
-	const progressText = document.getElementById('site-preloader-progress');
 	const progressBar = document.getElementById('site-preloader-bar');
 	const progressTrack = overlay.querySelector('[role="progressbar"]');
 	const imageTasks = [];
@@ -41,23 +40,13 @@
 		const percentage = total ? Math.round((done / total) * 100) : 100;
 		if (progressBar) progressBar.style.width = percentage + '%';
 		if (progressTrack) progressTrack.setAttribute('aria-valuenow', String(percentage));
-		if (progressText) {
-			progressText.textContent = total
-				? 'Memuat gambar ' + done + ' dari ' + total + '...'
-				: 'Menyelesaikan tampilan...';
-		}
 	}
 
-	function finish(isFallback) {
+	function finish() {
 		if (finished) return;
 		finished = true;
-		if (isFallback) {
-			if (progressText) progressText.textContent = 'Koneksi lambat, undangan tetap dibuka.';
-		} else {
-			if (progressBar) progressBar.style.width = '100%';
-			if (progressTrack) progressTrack.setAttribute('aria-valuenow', '100');
-			if (progressText) progressText.textContent = 'Undangan siap dibuka.';
-		}
+		if (progressBar) progressBar.style.width = '100%';
+		if (progressTrack) progressTrack.setAttribute('aria-valuenow', '100');
 		document.documentElement.classList.remove('page-preloading');
 		overlay.classList.add('is-hidden');
 		window.setTimeout(function () { overlay.remove(); }, 450);
@@ -138,7 +127,7 @@
 		}));
 
 		// Keep the invitation accessible on very slow or offline connections.
-		const fallbackTimer = window.setTimeout(function () { finish(true); }, 20000);
+		const fallbackTimer = window.setTimeout(finish, 20000);
 		allReady.then(function () {
 			window.clearTimeout(fallbackTimer);
 			window.setTimeout(finish, 180);

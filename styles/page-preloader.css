@@ -47,21 +47,6 @@ html.page-preloading body {
 	animation: site-preloader-spin 900ms linear infinite;
 }
 
-.site-preloader__title {
-	margin: 0 0 8px;
-	font-family: Georgia, serif;
-	font-size: 20px;
-	letter-spacing: 0.04em;
-}
-
-.site-preloader__progress {
-	min-height: 20px;
-	margin: 0 0 14px;
-	font-family: inherit;
-	font-size: 13px;
-	opacity: 0.85;
-}
-
 .site-preloader__track {
 	height: 3px;
 	overflow: hidden;
