@@ -1967,8 +1967,12 @@ var WdsAudio = {"source":"url","audio_link":"music\/KUSUMA%20WIJAYA%20-%20PAWEST
                 setTimeout(()=>{ 
                  const motionText = document.querySelector('.motionText');
                  motionText.style.display = "flex";
-                 motionText.querySelectorAll('.motion-name').forEach((name) => {
-                     name.classList.add('name-animation-ready');
+                 requestAnimationFrame(() => {
+                     requestAnimationFrame(() => {
+                         motionText.querySelectorAll('.motion-name').forEach((name) => {
+                             name.classList.add('name-animation-ready');
+                         });
+                     });
                  });
                 },14000)
             })
